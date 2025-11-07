@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歡迎來到我的簡單頁面</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #74ABE2, #5563DE);
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px 40px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            width: 340px;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        h2 {
+            color: #3F51B5;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-label {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: #3F51B5;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-label:hover {
+            background-color: #5C6BC0;
+        }
+
+        .upload-btn {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .upload-btn:hover {
+            background-color: #66BB6A;
+            transform: scale(1.05);
+        }
+
+        .upload-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        #file-info {
+            margin-top: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 14px;
+            color: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>歡迎來到我的簡單頁面</h2>
+        <p>學號：<strong>1132929</strong></p>
+        
+        <label for="fileInput" class="file-label">選擇檔案</label>
+        <input type="file" id="fileInput">
+        
+        <br>
+        <button class="upload-btn" id="uploadBtn" disabled>上傳檔案</button>
+        
+        <div id="file-info"></div>
+    </div>
+
+    <footer>© 2025 我的作品頁面</footer>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const fileInfo = document.getElementById('file-info');
+
+        fileInput.addEventListener('change', function() {
+            if (fileInput.files.length > 0) {
+                uploadBtn.disabled = false;
+                fileInfo.textContent = `已選擇檔案：${fileInput.files[0].name}`;
+            } else {
+                uploadBtn.disabled = true;
+                fileInfo.textContent = '';
+            }
+        });
+
+        uploadBtn.addEventListener('click', function() {
+            const file = fileInput.files[0];
+            if (file) {
+                fileInfo.textContent = `上傳中：${file.name}`;
+                uploadBtn.disabled = true;
+                setTimeout(() => {
+                    fileInfo.textContent = `✅ 檔案上傳成功：${file.name}`;
+                    fileInput.value = '';
+                }, 2000);
+            }
+        });
+    </script>
+
+</body>
+</html>
